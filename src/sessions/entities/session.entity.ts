@@ -44,5 +44,3 @@ export class Session {
   @JoinColumn({ name: 'coach_id' })
   coach: Coach;
 }
-
-

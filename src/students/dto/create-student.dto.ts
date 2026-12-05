@@ -46,4 +46,3 @@ export class CreateStudentDto {
   @IsString()
   description?: string;
 }
-

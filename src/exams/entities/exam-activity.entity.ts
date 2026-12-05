@@ -1,12 +1,25 @@
-import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  Index,
+} from 'typeorm';
 
 @Entity({ name: 'exam_activities' })
+@Index('idx_exam_activities_attempt_id', ['attemptId'])
 export class ExamActivity {
   @PrimaryGeneratedColumn()
   id: number;
 
   @Column({ name: 'exam_id', type: 'integer' })
   examId: number;
+
+  @Column({
+    name: 'attempt_id',
+    type: 'uuid',
+    nullable: true,
+  })
+  attemptId: string | null;
 
   @Column({
     name: 'exam_area_id',

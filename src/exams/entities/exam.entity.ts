@@ -1,4 +1,10 @@
-import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  DeleteDateColumn,
+} from "typeorm";
+
 
 @Entity({ name: 'exams' })
 export class Exam {
@@ -14,6 +20,13 @@ export class Exam {
   @Column({ name: 'coach_id', type: 'integer' })
   coachId: number;
 
+  @Column({
+    name: 'created_by_coach_id',
+    type: 'integer',
+    nullable: true,
+  })
+  createdByCoachId: number | null;
+
   @Column({ name: 'exam_area_id', type: 'integer', nullable: true })
   examAreaId: number | null;
 
@@ -25,7 +38,7 @@ export class Exam {
     nullable: true,
   })
   baseScore: string | null;
-  
+
   @Column({
     name: 'duration_minutes',
     type: 'integer',
@@ -33,6 +46,7 @@ export class Exam {
   })
   durationMinutes: number | null;
 
+  // Old field: retained for compatibility with existing exams.
   @Column({
     type: 'varchar',
     length: 10,
@@ -48,6 +62,29 @@ export class Exam {
   })
   examType: 'real_hardware' | 'interactive';
 
+  // False for all existing exams; true for new exams.
+  @Column({
+    name: 'attempts_enabled',
+    type: 'boolean',
+    default: false,
+  })
+  attemptsEnabled: boolean;
+
+  @Column({
+    name: 'max_practice_attempts',
+    type: 'integer',
+    default: 3,
+  })
+  maxPracticeAttempts: number;
+
+  @Column({
+    name: 'max_official_attempts',
+    type: 'integer',
+    default: 1,
+  })
+  maxOfficialAttempts: number;
+
+  // Legacy lifecycle fields. New exams use ExamAttempt.status.
   @Column({
     name: 'started_at',
     type: 'timestamp without time zone',
@@ -67,7 +104,12 @@ export class Exam {
     length: 30,
     default: 'PENDING',
   })
-  status: 'PENDING' | 'IN_PROGRESS'  | 'AWAITING_STUDENT_REVIEW' | 'COMPLETED' | 'ABANDONED';
+  status:
+    | 'PENDING'
+    | 'IN_PROGRESS'
+    | 'AWAITING_STUDENT_REVIEW'
+    | 'COMPLETED'
+    | 'ABANDONED';
 
   @Column({
     name: 'total_score',
@@ -77,4 +119,12 @@ export class Exam {
     nullable: true,
   })
   totalScore: string | null;
+
+
+  @DeleteDateColumn({
+    name: "deleted_at",
+    type: "timestamp",
+    nullable: true,
+  })
+  deletedAt: Date | null;
 }

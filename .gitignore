@@ -68,3 +68,12 @@ coach_student_db_backup.sql
 /backups/
 /backend-coach-student.zip
 *.bak
+
+# Additional local files and database backups
+*.backup
+*.dump
+*.cbackup
+db.txt
+back-sampel.json
+newsampel
+sampellll

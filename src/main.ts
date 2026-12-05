@@ -13,6 +13,7 @@ async function bootstrap() {
     "http://localhost:3001",
     "http://172.22.16.158:3001",
     "http://172.22.16.50:5000",
+    "http://localhost:5000",
 
     ...(process.env.FRONTEND_URL ? [process.env.FRONTEND_URL] : []),
     ...(process.env.FRONTEND_URLS ?? "")

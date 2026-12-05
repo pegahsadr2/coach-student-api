@@ -18,6 +18,10 @@ import { AddExamLifecycle1761560100000 } from "./database/migrations/17615601000
 import { AddExamReportCardSnapshot1793520000000 } from "./database/migrations/1793520000000-AddExamReportCardSnapshot";
 import { AddSessionStudentExamSettings1795000000000 } from "./database/migrations/1795000000000-AddSessionStudentExamSettings";
 import { AddExamErrorReview1793560000000 } from "./database/migrations/1793560000000-AddExamErrorReview";
+import { AddExamCreator1795000100000 } from "./database/migrations/1795000100000-AddExamCreator";
+import { AddExamAttempts1795000200000 } from "./database/migrations/1795000200000-AddExamAttempts";
+import { AddExamSoftDelete1796000000000 } from "./database/migrations/1796000000000-AddExamSoftDelete";
+
 
 @Module({
   imports: [
@@ -48,6 +52,9 @@ import { AddExamErrorReview1793560000000 } from "./database/migrations/179356000
             AddExamReportCardSnapshot1793520000000,
             AddExamErrorReview1793560000000,
             AddSessionStudentExamSettings1795000000000,
+            AddExamCreator1795000100000,
+            AddExamAttempts1795000200000,
+            AddExamSoftDelete1796000000000,
           ],
           migrationsRun: true,
         };

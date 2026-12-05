@@ -120,5 +120,3 @@ export class AddSessionStudentExamSettings1795000000000
     `);
   }
 }
-
-

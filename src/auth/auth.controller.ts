@@ -89,7 +89,7 @@ export class AuthController {
       req.user.tokenExpiresAt,
     );
   }
-  
+
   @ApiBearerAuth('access-token')
   @Post('logout')
   @UseGuards(JwtAuthGuard)

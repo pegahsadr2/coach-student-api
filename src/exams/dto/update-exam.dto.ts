@@ -1,15 +1,21 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { IsIn, IsInt, IsOptional, Min } from 'class-validator';
+import {
+  IsIn,
+  IsInt,
+  IsOptional,
+  Min,
+} from 'class-validator';
 
 /**
- * Only pending exams can be edited. Every field is optional so the caller can
- * change one setting at a time; the service rejects an empty object.
+ * Only exams without started attempts can have their main
+ * configuration edited. Attempt limits are validated separately
+ * by the service.
  */
 export class UpdateExamDto {
   @ApiPropertyOptional({
     example: 2,
     minimum: 1,
-    description: 'Existing session ID. The student must be enrolled in this session.',
+    description: 'Existing session ID.',
   })
   @IsOptional()
   @IsInt()
@@ -39,6 +45,8 @@ export class UpdateExamDto {
   @ApiPropertyOptional({
     example: 'practice',
     enum: ['exam', 'practice'],
+    deprecated: true,
+    description: 'Legacy field. New exams select their mode per attempt.',
   })
   @IsOptional()
   @IsIn(['exam', 'practice'])
@@ -51,4 +59,24 @@ export class UpdateExamDto {
   @IsOptional()
   @IsIn(['real_hardware', 'interactive'])
   examType?: 'real_hardware' | 'interactive';
+
+  @ApiPropertyOptional({
+    example: 3,
+    minimum: 1,
+    description: 'Maximum Practice attempts.',
+  })
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  maxPracticeAttempts?: number;
+
+  @ApiPropertyOptional({
+    example: 1,
+    minimum: 1,
+    description: 'Maximum Official attempts.',
+  })
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  maxOfficialAttempts?: number;
 }
